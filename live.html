@@ -14,6 +14,14 @@
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="stylesheet" href="style.css">
+<script>
+/* 写真がまだ無い枠は自動で隠す（後から同じ名前でimgに入れれば表示される） */
+function noShot(img){
+  var strip=img.parentNode,dots=strip.nextElementSibling;
+  strip.removeChild(img);
+  if(dots&&dots.className==='dots')dots.parentNode.removeChild(dots);
+}
+</script>
 </head>
 <body>
 
@@ -45,7 +53,99 @@
 
 <section style="border-top:none;padding-top:0">
   <div class="wrap rise">
+    <p class="label">Next</p>
+    <div class="ev">
+      <div class="shots shots--1">
+        <img src="img/live-20270111-1.jpg" alt="" loading="lazy">
+      </div>
+      <div class="gig">
+        <div>
+          <p class="gig__date">2027.01.11</p>
+          <p class="gig__day">Monday</p>
+        </div>
+        <div>
+          <p class="gig__venue">NEPO &mdash; 吉祥寺, Tokyo</p>
+          <p class="gig__bill">Ensemble!!!</p>
+          <p class="gig__info jp">
+            open 18:00 / start 18:30（hei apopo 19:15&ndash;）<br>
+            ticket &yen;3,000（+1D）<br>
+            w. ofton fun club / Out Of Office /<br>
+            Magi Marcelo &amp; the Little Ants / 正岡子規<br>
+            ご予約はお問い合わせフォームより承ります
+          </p>
+          <a class="btn" href="contact.html">Reserve</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap rise">
     <p class="label">Archive</p>
+    <div class="ev">
+      <div class="shots shots--2">
+        <img src="img/live-20261216-1.jpg" alt="" loading="lazy">
+        <img src="img/live-20261216-2.jpg" alt="" loading="lazy" onerror="noShot(this)">
+      </div>
+      <div class="gig">
+        <div>
+          <p class="gig__date">2026.12.16</p>
+          <p class="gig__day">Wednesday</p>
+        </div>
+        <div>
+          <p class="gig__venue">NINE SPICES &mdash; 新宿, Tokyo</p>
+          <p class="gig__bill">tidal lance</p>
+          <p class="gig__info jp">
+            w. sickufo / 魚田二月 / Swing Skit /<br>
+            底なしのバケツのようにざらざら
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="shots shots--2">
+        <img src="img/live-20261215-1.jpg" alt="" loading="lazy">
+        <img src="img/live-20261215-2.jpg" alt="" loading="lazy" onerror="noShot(this)">
+      </div>
+      <div class="gig">
+        <div>
+          <p class="gig__date">2026.12.15</p>
+          <p class="gig__day">Tuesday</p>
+        </div>
+        <div>
+          <p class="gig__venue">mona records &mdash; 下北沢, Tokyo</p>
+          <p class="gig__bill">Slip inside vol.7</p>
+          <p class="gig__info jp">
+            w. CÓHE / マスダミズキ (miida) /<br>
+            大塚真太朗 (生活の設計) / とおのねむり (BAND SET)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="shots shots--2">
+        <img src="img/live-20261101-1.jpg" alt="" loading="lazy">
+        <img src="img/live-20261101-2.jpg" alt="" loading="lazy" onerror="noShot(this)">
+      </div>
+      <div class="gig">
+        <div>
+          <p class="gig__date">2026.11.01</p>
+          <p class="gig__day">Sunday</p>
+        </div>
+        <div>
+          <p class="gig__venue">科学技術館 &mdash; 北の丸公園, Tokyo</p>
+          <p class="gig__bill">東京楽器博 2026</p>
+          <p class="gig__info jp">
+            KAWAI ステージ演奏 / hei apopo &times; MP11SE<br>
+            piano &amp; drums duo set
+          </p>
+        </div>
+      </div>
+    </div>
+
     <div class="ev">
       <div class="shots shots--2">
         <img src="img/live-20261005-1.jpg" alt="" loading="lazy">
