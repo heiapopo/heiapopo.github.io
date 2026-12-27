@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=20261227c">
+<link rel="stylesheet" href="style.css?v=20261227d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -201,11 +201,15 @@ if(matchMedia('(max-width:600px)').matches&&!matchMedia('(prefers-reduced-motion
   if(b){b.addEventListener('click',function(){
     var open=n.classList.toggle('is-open');
     b.setAttribute('aria-expanded',open?'true':'false');
+    head();
   });}
   /* 動画の上にいる間だけヘッダーを透明にする */
   function head(){
     var hero=document.querySelector('.hero'),bar=document.querySelector('.site-head');
-    bar.classList.toggle('over',hero.getBoundingClientRect().bottom>bar.offsetHeight);
+    var y=hero.getBoundingClientRect().bottom,open=n.classList.contains('is-open');
+    var mid=open&&y>bar.offsetHeight&&y<bar.offsetHeight+345;   /* 動画と下の面の境目で開いたとき */
+    bar.classList.toggle('mid',mid);
+    bar.classList.toggle('over',!mid&&y>bar.offsetHeight);
   }
   window.addEventListener('scroll',head,{passive:true});
   window.addEventListener('resize',head);
