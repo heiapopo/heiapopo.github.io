@@ -36,6 +36,11 @@
   ]
 }
 </script>
+<script>
+/* スマホ幅だけトップを動画にする。それ以外（PC・動きを減らす設定）はアー写 */
+if(matchMedia('(max-width:600px)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
+  document.documentElement.className='mv';
+</script>
 
 </head>
 <body>
@@ -62,6 +67,24 @@
 <div class="hero">
   <div class="wrap">
     <img class="hero__photo" src="img/hero.jpg" alt="hei apopo">
+    <div class="hero__mv" id="hero-mv"></div>
+    <script>
+    (function(){
+      var root=document.documentElement,box=document.getElementById('hero-mv');
+      if(root.className!=='mv') return;
+      function photo(){root.className='';box.innerHTML='';}   /* 再生できないときはアー写に戻す */
+      var v=document.createElement('video');
+      v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;
+      v.setAttribute('muted','');v.setAttribute('playsinline','');
+      v.setAttribute('aria-label','hei apopo ライブ映像');
+      v.addEventListener('playing',function(){v.className='on';});
+      v.addEventListener('error',photo);
+      v.src='img/hero-mv.mp4';
+      box.appendChild(v);
+      var p=v.play();
+      if(p&&p.catch) p.catch(function(e){if(e.name==='NotAllowedError'||e.name==='NotSupportedError') photo();});
+    })();
+    </script>
     <div class="hero__copy">
       <p class="hero__tag">No solos. No vocals. Just songs.</p>
       <p class="hero__tag-jp jp">ソロがない。歌もない。でも、口ずさんでしまう。</p>
