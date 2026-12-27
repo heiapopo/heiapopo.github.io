@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=20261227b">
+<link rel="stylesheet" href="style.css?v=20261227c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -201,12 +201,11 @@ if(matchMedia('(max-width:600px)').matches&&!matchMedia('(prefers-reduced-motion
   if(b){b.addEventListener('click',function(){
     var open=n.classList.toggle('is-open');
     b.setAttribute('aria-expanded',open?'true':'false');
-    head();
   });}
-  /* 動画の上にいる間だけヘッダーを透明にする（メニューを開いたら戻す） */
+  /* 動画の上にいる間だけヘッダーを透明にする */
   function head(){
     var hero=document.querySelector('.hero'),bar=document.querySelector('.site-head');
-    bar.classList.toggle('over',!n.classList.contains('is-open')&&hero.getBoundingClientRect().bottom>bar.offsetHeight);
+    bar.classList.toggle('over',hero.getBoundingClientRect().bottom>bar.offsetHeight);
   }
   window.addEventListener('scroll',head,{passive:true});
   window.addEventListener('resize',head);
