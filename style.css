@@ -108,6 +108,26 @@ section{padding:clamp(64px,9vw,130px) 0;border-top:1px solid var(--line)}
 }
 .news .go:hover{color:var(--vermilion);border-color:var(--vermilion)}
 
+/* ============ トップの今後のライブ ============ */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline}
+.sec-head .go{
+  font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--ink);padding-bottom:.2em;
+  transition:color .3s,border-color .3s;
+}
+.sec-head .go:hover{color:var(--vermilion);border-color:var(--vermilion)}
+.up{list-style:none;border-top:1px solid var(--line)}
+.up li{border-bottom:1px solid var(--line)}
+.up a{display:grid;grid-template-columns:130px 1fr 150px;gap:1.5em;align-items:center;
+  padding:1.6em 0;text-decoration:none}
+.up__date{font-size:32px;font-weight:200;line-height:1.15}
+.up__date span{display:block;font-size:10.5px;font-weight:300;letter-spacing:.3em;color:var(--mute);line-height:1.9}
+.up__title{font-size:19px;letter-spacing:.04em;line-height:1.5;transition:color .3s}
+.up a:hover .up__title{color:var(--vermilion)}
+.up__venue{font-size:14px;letter-spacing:.04em;margin-top:.35em}
+.up__time{font-size:12.5px;color:var(--mute);letter-spacing:.06em;margin-top:.35em}
+.up img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0}
+
 /* ============ LIVE ============ */
 .gig{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,64px);align-items:start;
   padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--line)}
@@ -243,6 +263,11 @@ section{padding:clamp(64px,9vw,130px) 0;border-top:1px solid var(--line)}
   .discs{grid-template-columns:repeat(2,1fr)}
   .shots--1{max-width:none}
   .shots--1 img{flex:0 0 100%}
+  .up a{grid-template-columns:auto 1fr 84px;gap:16px;padding:20px 0}
+  .up__date{font-size:24px}
+  .up__title{font-size:16px}
+  .up__venue{font-size:12.5px}
+  .up__time{font-size:11px;letter-spacing:.02em}
   .news li{grid-template-columns:1fr;gap:.7em}
   .news .go{justify-self:start;margin-top:.4em}
   .arch li{grid-template-columns:1fr;gap:.4em}

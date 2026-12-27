@@ -69,6 +69,44 @@
   </div>
 </div>
 
+<section id="top-live">
+  <div class="wrap rise">
+    <div class="sec-head">
+      <p class="label">Live</p>
+      <a class="go" href="live.html">View all</a>
+    </div>
+    <ul class="up">
+
+      <!-- 公演を追加するときは <li>〜</li> を1つ増やす。data-date の翌日に自動で消えます -->
+      <li data-date="2027-01-11">
+        <a href="live.html">
+          <div class="up__date"><span>2027</span>01.11<span>Mon</span></div>
+          <div class="up__body">
+            <p class="up__title">Ensemble!!!</p>
+            <p class="up__venue">NEPO &mdash; 吉祥寺, Tokyo</p>
+            <p class="up__time">open 18:00 / start 18:30</p>
+          </div>
+          <img src="img/live-20270111-1.jpg" alt="Ensemble!!! フライヤー">
+        </a>
+      </li>
+
+    </ul>
+  </div>
+</section>
+<script>
+/* 終わった公演を隠し、予定がなければLIVE欄ごと消す（日本時間） */
+(function(){
+  var sec=document.getElementById('top-live'),now=Date.now();
+  sec.querySelectorAll('.up li').forEach(function(li){
+    if(now>=new Date(li.getAttribute('data-date')+'T00:00:00+09:00').getTime()+86400000) li.parentNode.removeChild(li);
+  });
+  if(!sec.querySelector('.up li')){
+    var me=document.currentScript;
+    sec.parentNode.removeChild(sec); me.parentNode.removeChild(me);
+  }
+})();
+</script>
+
 <section>
   <div class="wrap rise">
     <p class="label">News</p>
