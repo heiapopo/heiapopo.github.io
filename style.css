@@ -88,16 +88,20 @@ a{color:inherit}
 
 /* ---- スマホの全面動画（html に .mv が付いたときだけ） ---- */
 .mv body{padding-top:0}
-.mv .hero{position:relative;height:100vh;height:100svh;min-height:480px;padding:0;overflow:hidden;
-  margin-bottom:clamp(56px,14vw,88px);background:#2A1A14}
+.mv .hero{position:relative;height:100vh;height:100svh;min-height:480px;padding:0}
 .mv .hero__photo{display:none}
-.mv .hero__mv{display:block;position:absolute;inset:0;background:url(img/hero-mv.jpg) 50% 20%/cover}
+.mv .hero__mv{display:block;position:fixed;top:0;left:0;right:0;z-index:0;margin:0;
+  height:100vh;height:100lvh;background:#2A1A14 url(img/hero-mv.jpg) 50% 20%/cover}
+/* 動画は動かず、LIVE以降の半透明の面が上に重なっていく */
+.mv .sheet{--mute:#5E5C57;position:relative;z-index:2;padding-top:clamp(56px,14vw,88px);
+  background:rgba(242,241,238,.86);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .hero__mv video{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 20%;opacity:0}
 .hero__mv video.on{opacity:1}
 /* 文字とメニューが読めるように上下だけ少し暗くする */
 .mv .hero__mv::after{content:"";position:absolute;inset:0;
   background:linear-gradient(rgba(16,10,8,.42),rgba(16,10,8,0) 20%,rgba(16,10,8,0) 48%,rgba(16,10,8,.68))}
-.mv .hero__copy{position:absolute;left:0;right:0;bottom:15%;margin:0;padding:0 var(--pad);
+.mv .hero__copy{z-index:1;position:absolute;left:0;right:0;bottom:15%;margin:0;padding:0 var(--pad);
   text-align:center;color:#fff}
 .mv .hero__logo{display:block;width:min(62vw,250px);height:auto;margin:0 auto 26px;filter:brightness(0) invert(1)}
 .mv .hero__tag{font-size:13px;font-weight:500;letter-spacing:.14em}
